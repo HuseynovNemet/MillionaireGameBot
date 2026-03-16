@@ -1,0 +1,14 @@
+package com.millionaire.dao.repository;
+import com.millionaire.dao.entity.Question;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import java.util.Optional;
+@Repository
+public interface QuestionRepository extends JpaRepository<Question, Long> {
+
+    @Query(value = "SELECT * FROM questions WHERE level = :level ORDER BY RANDOM() LIMIT 1", nativeQuery = true)
+    Optional<Question> findRandomQuestionByLevel(@Param("level") Integer level);
+
+}
